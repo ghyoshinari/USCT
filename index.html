@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Midjourney Scanner | Apresentação Interativa</title>
+    <meta
+      name="description"
+      content="Apresentação HTML offline sobre USCT, IA, reconstrução volumétrica e limites físicos."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <nav id="side-nav" aria-label="Navegação dos slides">
+        <a href="#hero-body" aria-label="Slide 1"></a>
+        <a href="#usct-context" aria-label="Slide 2"></a>
+        <a href="#nonlinear-ai" aria-label="Slide 3"></a>
+        <a href="#limits-risks" aria-label="Slide 4"></a>
+        <a href="#regulatory-future" aria-label="Slide 5"></a>
+      </nav>
+
+      <div id="progress-indicator" aria-hidden="true"><span></span></div>
+      <div id="slide-counter" aria-live="polite">01 / 05</div>
+
+      <main id="presentation">
+        <section id="hero-body" class="slide" data-title="Promessa" aria-labelledby="hero-title">
+          <div class="slide-copy">
+            <p class="eyebrow">Território acústico em reconstrução</p>
+            <h1 id="hero-title">Um corpo inteiro em 60 segundos?</h1>
+            <p class="lead">
+              A promessa do “Midjourney Scanner” é mapear anatomia tridimensional com
+              ultrassom tomográfico. O ponto crítico: toda promessa precisa sobreviver à
+              física, à matemática e à prática clínica.
+            </p>
+            <div class="question-pill">O que está sendo prometido?</div>
+            <p class="fineprint">
+              Modelo 3D gratuito usado como metáfora visual do corpo inteiro em um
+              ambiente de escaneamento.
+            </p>
+          </div>
+          <div class="visual-stage" aria-label="Modelo conceitual de corpo em reconstrução">
+            <canvas id="hero-canvas"></canvas>
+            <div class="scan-caption">Arraste para explorar</div>
+            <div class="control-strip" aria-label="Controles do modelo 3D">
+              <button id="hero-reset" aria-label="Centralizar modelo 3D">Centralizar</button>
+              <button id="hero-auto" class="active" aria-label="Alternar rotação automática">Auto-rotacionar</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="usct-context" class="slide" data-title="USCT" aria-labelledby="usct-title">
+          <div class="slide-copy">
+            <p class="eyebrow">Da lanterna local ao observatório circular</p>
+            <h2 id="usct-title">Não é “ultrassom comum em 3D”</h2>
+            <p class="lead">
+              Na ecografia tradicional, a sonda observa localmente. Na USCT, um anel fixo
+              tenta reconstruir o volume a partir de trajetórias acústicas em 360 graus.
+            </p>
+            <div class="fact-grid">
+              <button class="fact active" data-usct-note="probe">Sonda manual</button>
+              <button class="fact" data-usct-note="ring">Abertura total</button>
+              <button class="fact" data-usct-note="cmut">Até 500 mil elementos</button>
+            </div>
+            <p id="usct-note" class="note">
+              A sonda manual cria uma janela local: útil, portátil, mas dependente de
+              ângulo, operador e campo de visão limitado.
+            </p>
+          </div>
+          <div class="visual-stage">
+            <canvas id="usct-canvas"></canvas>
+            <div class="micro-legend">
+              <span><i class="dot cyan"></i>emissão</span>
+              <span><i class="dot green"></i>recepção</span>
+              <span><i class="dot amber"></i>trajetórias múltiplas</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="nonlinear-ai" class="slide" data-title="IA" aria-labelledby="nonlinear-title">
+          <div class="slide-copy">
+            <p class="eyebrow">O gargalo sempre foi matemático</p>
+            <h2 id="nonlinear-title">O problema não era só captar: era inverter</h2>
+            <p class="lead">
+              O corpo heterogêneo atrasa, espalha e distorce ondas. A IA acelera a
+              aproximação do operador inverso, mas a confiança ainda precisa ser medida.
+            </p>
+            <div class="equation-card" aria-label="Equação da onda acústica">
+              <code>∇²pₘ(r,t) - 1/c²(r) · ∂²pₘ(r,t)/∂t² = -4πsₘ(r,t)</code>
+              <code>s̃(r) = 1/c(r) + i · α(r)/ω</code>
+            </div>
+            <div class="sim-controls" aria-label="Simulador de reconstrução">
+              <label>
+                Heterogeneidade
+                <input id="heterogeneity" type="range" min="0" max="100" value="54" />
+              </label>
+              <div class="segmented" role="group" aria-label="Modo de IA">
+                <button class="active" data-ai="off">Sem IA</button>
+                <button data-ai="on">Com IA</button>
+              </div>
+              <div class="segmented" role="group" aria-label="Etapa visual">
+                <button class="active" data-view="raw">RF bruto</button>
+                <button data-view="map">Mapa</button>
+                <button data-view="organs">Órgãos</button>
+              </div>
+            </div>
+            <div class="time-meter">
+              <span>Tempo estimado</span>
+              <strong id="time-estimate">horas ou dias</strong>
+            </div>
+          </div>
+          <div class="visual-stage">
+            <canvas id="nonlinear-canvas"></canvas>
+            <div class="confidence-key">
+              <span>Confiança</span>
+              <b></b>
+              <small>baixa</small>
+              <small>alta</small>
+            </div>
+          </div>
+        </section>
+
+        <section id="limits-risks" class="slide" data-title="Limites" aria-labelledby="limits-title">
+          <div class="slide-copy">
+            <p class="eyebrow warning">Promessa com atrito físico</p>
+            <h2 id="limits-title">A física continua mandando</h2>
+            <p class="lead">
+              Gás reflete ultrassom, osso cortical distorce e absorve, e áreas mal
+              observadas podem induzir inferências erradas. A IA não revoga essas leis.
+            </p>
+            <div class="segmented risk-switch" role="group" aria-label="Camada de limites">
+              <button class="active" data-risk-layer="physics">Limite físico</button>
+              <button data-risk-layer="clinical">Risco clínico</button>
+            </div>
+            <div class="hotspot-grid" aria-label="Regiões críticas">
+              <button class="hotspot active" data-hotspot="lung">Pulmões</button>
+              <button class="hotspot" data-hotspot="abdomen">Abdome</button>
+              <button class="hotspot" data-hotspot="skull">Crânio</button>
+            </div>
+            <div id="risk-detail" class="risk-card">
+              <strong>Pulmões</strong>
+              <span>O ar cria forte reflexão e sombra acústica, reduzindo leitura confiável.</span>
+            </div>
+          </div>
+          <div class="visual-stage">
+            <canvas id="limits-canvas"></canvas>
+            <div class="uncertainty-label">Mapa de incerteza: zonas âmbar/vermelhas exigem cautela</div>
+          </div>
+        </section>
+
+        <section id="regulatory-future" class="slide" data-title="Futuro" aria-labelledby="future-title">
+          <div class="slide-copy">
+            <p class="eyebrow">Entre o wellness e a medicina</p>
+            <h2 id="future-title">Wellness hoje, validação clínica amanhã?</h2>
+            <p class="lead">
+              A adoção como bem-estar pode acelerar escala e dados. O salto para medicina
+              depende de validação robusta, limites claros e evidência de benefício real.
+            </p>
+            <div class="summary-tabs" role="group" aria-label="Síntese final">
+              <button class="active" data-summary="promise">O que impressiona</button>
+              <button data-summary="limit">O que limita</button>
+              <button data-summary="proof">O que falta provar</button>
+            </div>
+            <div id="summary-detail" class="summary-detail">
+              Reconstrução volumétrica rápida, experiência visual memorável e potencial
+              para triagem longitudinal sem radiação ionizante.
+            </div>
+            <div class="closing-line">Perguntas e respostas</div>
+          </div>
+          <div class="visual-stage">
+            <div id="cornerstone-viewer" class="dicom-viewer" role="img" aria-label="Exame DICOM do TCIA renderizado com CornerstoneJS">
+              <div class="dicom-loading">Carregando exame TCIA no CornerstoneJS...</div>
+            </div>
+            <div class="dicom-toolbar" aria-label="Controles do visualizador DICOM">
+              <button id="dicom-reset" aria-label="Restaurar visualização DICOM">Restaurar</button>
+              <button id="dicom-invert" aria-label="Inverter tons do exame">Inverter</button>
+            </div>
+            <div class="dicom-source">
+              CornerstoneJS + TCIA / B-mode-and-CEUS-Liver / US liver DICOM
+            </div>
+            <ol class="roadmap" aria-label="Roadmap regulatório">
+              <li><span>01</span>Promessa tecnológica</li>
+              <li><span>02</span>Uso wellness</li>
+              <li><span>03</span>Dados em escala</li>
+              <li><span>04</span>Validação clínica</li>
+            </ol>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./vendor/three/three.min.js"></script>
+    <script src="./vendor/three/OrbitControls.js"></script>
+    <script src="./vendor/three/GLTFLoader.js"></script>
+    <script src="./vendor/cornerstone/cornerstone.min.js"></script>
+    <script src="./vendor/cornerstone/dicomParser.min.js"></script>
+    <script src="./vendor/cornerstone/cornerstoneWADOImageLoader.min.js"></script>
+    <script src="./js/app.js"></script>
+  </body>
+</html>
